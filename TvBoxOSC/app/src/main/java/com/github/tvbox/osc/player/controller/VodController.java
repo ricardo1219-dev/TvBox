@@ -125,7 +125,7 @@ public class VodController extends BaseController {
                             net_play_speed.setVisibility(GONE);
                         }
                         boolean isPortrait = getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
-                        backBtn.setVisibility(ScreenUtils.isTv(context) || isPortrait ? INVISIBLE : VISIBLE);
+                        backBtn.setVisibility(isPortrait ? INVISIBLE : VISIBLE);
                         showLockView();
                         break;
                     }

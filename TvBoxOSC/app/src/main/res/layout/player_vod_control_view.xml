@@ -772,13 +772,16 @@
 
     <ImageView
         android:id="@+id/tv_back"
-        android:layout_width="@dimen/vs_80"
-        android:layout_height="@dimen/vs_80"
+        android:layout_width="60mm"
+        android:layout_height="60mm"
         android:layout_gravity="left|center_vertical"
+        android:layout_marginStart="@dimen/vs_20"
+        android:layout_marginLeft="@dimen/vs_20"
         android:layout_marginBottom="@dimen/vs_30"
+        android:background="@drawable/button_nav_back"
         android:clickable="true"
-        android:focusable="true"
-        android:paddingHorizontal="@dimen/vs_20"
+        android:focusable="false"
+        android:padding="14mm"
         android:src="@drawable/icon_back"
         android:visibility="invisible" />
 
