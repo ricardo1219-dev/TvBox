@@ -1,0 +1,19 @@
+# macOS build outputs & bundled proprietary runtimes
+dist/
+*.app/
+*.dmg
+*.icns
+.DS_Store
+
+# Android / Gradle build artifacts
+TvBoxOSC/.gradle/
+TvBoxOSC/build/
+TvBoxOSC/*/build/
+TvBoxOSC/local.properties
+TvBoxOSC/.idea/
+*.iml
+*.apk
+*.ap_
+*.dex
+*.class
+*.log
