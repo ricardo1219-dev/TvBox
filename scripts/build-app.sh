@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build OXTV.app for Apple Silicon Macs.
+# Build TvBox.app for Apple Silicon Macs.
 #
 # Usage:
 #   ./scripts/build-app.sh [options]
@@ -9,17 +9,17 @@
 #   --flavor NAME       Gradle build flavor (default: python)
 #   --build-type NAME   Gradle build type: debug|release (default: debug)
 #   --bundle-runtime    Bundle local Google Android CLI & droidsim runtime (~660 MB)
-#                       into OXTV.app for offline portable use (do NOT redistribute
+#                       into TvBox.app for offline portable use (do NOT redistribute
 #                       Google proprietary binaries publicly).
-#   --dmg               Also create a distributable dist/OXTV.dmg disk image
-#   --install           Copy built OXTV.app into /Applications/OXTV.app
+#   --dmg               Also create a distributable dist/TvBox-<ver>-arm64.dmg disk image
+#   --install           Copy built TvBox.app into /Applications/TvBox.app
 #   --version VER       Bundle short version string (default: 1.0.0)
 #   -h, --help          Show this help message
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
-APP_NAME="OXTV"
+APP_NAME="TvBox"
 APP_DIR="$DIST_DIR/${APP_NAME}.app"
 
 APK_PATH=""
@@ -82,7 +82,7 @@ else
   [[ -f "$APK_PATH" ]] || { echo "Error: APK not found: $APK_PATH" >&2; exit 1; }
 fi
 
-# 2. Assemble OXTV.app bundle
+# 2. Assemble TvBox.app bundle
 echo "[2/4] Assembling $APP_DIR..."
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
@@ -96,7 +96,7 @@ sed \
 cp "$ROOT_DIR/macos/launcher.sh" "$APP_DIR/Contents/MacOS/$APP_NAME"
 chmod +x "$APP_DIR/Contents/MacOS/$APP_NAME"
 
-cp "$APK_PATH" "$APP_DIR/Contents/Resources/OXTV.apk"
+cp "$APK_PATH" "$APP_DIR/Contents/Resources/TvBox.apk"
 
 # Generate AppIcon.icns from TvBoxOSC icon
 ICON_PNG="$ROOT_DIR/TvBoxOSC/app/src/main/res/drawable-xxxhdpi/app_icon.png"
