@@ -28,7 +28,7 @@ BUILD_TYPE="debug"
 BUNDLE_RUNTIME=0
 MAKE_DMG=0
 INSTALL_APP=0
-APP_VERSION="1.0.0"
+APP_VERSION="1.1.0"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
