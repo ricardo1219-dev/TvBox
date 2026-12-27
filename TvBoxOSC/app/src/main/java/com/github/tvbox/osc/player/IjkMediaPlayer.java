@@ -91,7 +91,7 @@ public class IjkMediaPlayer extends IjkPlayer {
             // 模拟器/无视频硬解环境（如 droidsim）4K 软解专项优化：
             // 1. 原代码后面把 threads 覆盖成了 "2"/"1"，4K H.264/HEVC 软解严重吃紧；这里放开到最多 8 线程 + 帧/片双并行
             // 2. RV32 走 ANativeWindow RGBA（避免 fcc-_es2 多线程抢占 droidsim ANGLE EGL 上下文死锁），并将 sws_flags 设为 fast_bilinear 加速 4K YUV->RGBA 转换
-            // 3. 关闭 native 日志刷屏、开启环路滤波跳过、限制 max-fps=30、缓冲区扩至 64MB
+            // 3. 关闭 native 日志刷屏、禁用画质降级（skip_loop_filter/skip_idct=0）、限制 max-fps=30、缓冲区扩至 64MB
             int decodeThreads = Math.max(4, Math.min(8, Runtime.getRuntime().availableProcessors()));
             tv.danmaku.ijk.media.player.IjkMediaPlayer.native_setLogLevel(tv.danmaku.ijk.media.player.IjkMediaPlayer.IJK_LOG_SILENT);
             mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_PLAYER, "mediacodec", 0);
@@ -107,8 +107,8 @@ public class IjkMediaPlayer extends IjkPlayer {
             mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_SWS, "sws_flags", "fast_bilinear");
             mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "threads", String.valueOf(decodeThreads));
             mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "thread_type", 3);
-            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "skip_loop_filter", 48);
-            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "skip_idct", 48);
+            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "skip_loop_filter", 0);
+            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "skip_idct", 0);
         }
 //        mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_PLAYER, "sync-av-start", 1);//强制音画同步
     }

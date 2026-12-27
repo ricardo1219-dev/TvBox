@@ -13,7 +13,7 @@
 2. **4K 多核并行软解与渲染优化**（`IjkMediaPlayer.java`）
    - 解除原版硬编码的 `threads=2` 限制，开放至 **8 线程** 并启用 `thread_type=3`（帧级 + 片级双并行软解）。
    - 保留稳定的 `SDL_FCC_RV32` 渲染链路（规避 `fcc-_es2` 多线程抢占 `droidsim` 单实例 ANGLE EGL 上下文导致的窗口死锁），并将 `sws_flags` 设为 `fast_bilinear` 降低 4K YUV → RGBA 转换开销。
-   - 扩容缓冲区至 64 MB、开启 `skip_loop_filter` / `skip_idct` 与平滑跳帧，显著改善高码率 4K 播放流畅度。
+   - 扩容缓冲区至 64 MB、开启平滑跳帧并显式关闭 `skip_loop_filter` / `skip_idct` 画质降级，兼顾 4K 流畅度与原始清晰度。
 3. **内置 / ASS 字幕修复与无崩溃热切换**
    - 修复 `tv.danmaku.ijk.media.player.IjkMediaPlayer` 中误杀包含 `{\fad` 淡入淡出标签的 ASS 字幕轨以及位图字幕类型强转异常的问题。
    - 修复 `PlayFragment` 切换内置字幕时未恢复 `SimpleSubtitleView` 可见性、以及 `pause + seekTo` 强拆本地代理连接引发崩溃的问题，改为直接热切换字幕轨。
