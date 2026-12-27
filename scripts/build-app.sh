@@ -146,7 +146,9 @@ APP_SIZE="$(du -sh "$APP_DIR" | awk '{print $1}')"
 echo "Done! Built $APP_DIR ($APP_SIZE)"
 
 if [[ "$MAKE_DMG" -eq 1 ]]; then
-  DMG_PATH="$DIST_DIR/${APP_NAME}-${APP_VERSION}-arm64.dmg"
+  DMG_SUFFIX=""
+  [[ "$BUNDLE_RUNTIME" -eq 1 ]] && DMG_SUFFIX="-offline"
+  DMG_PATH="$DIST_DIR/${APP_NAME}-${APP_VERSION}-arm64${DMG_SUFFIX}.dmg"
   DMG_STAGE="$(mktemp -d)"
   trap 'rm -rf "$DMG_STAGE"' EXIT
   cp -a "$APP_DIR" "$DMG_STAGE/"
