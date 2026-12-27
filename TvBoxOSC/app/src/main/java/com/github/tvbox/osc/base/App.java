@@ -17,6 +17,7 @@ import com.github.tvbox.osc.util.HawkConfig;
 import com.github.tvbox.osc.util.LOG;
 import com.github.tvbox.osc.util.OkGoHelper;
 import com.github.tvbox.osc.util.PlayerHelper;
+import com.github.tvbox.osc.util.SigpipeGuard;
 import com.kingja.loadsir.core.LoadSir;
 import com.orhanobut.hawk.Hawk;
 import com.p2p.P2PClass;
@@ -62,6 +63,9 @@ public class App extends MultiDexApplication {
         QuickJSLoader.init();
         FileUtils.cleanPlayerCache();
         blockCrashingDanmakuLibs();
+        if (!PlayerHelper.hasVideoMediaCodec()) {
+            SigpipeGuard.install();
+        }
     }
 
     public static void blockCrashingDanmakuLibs() {

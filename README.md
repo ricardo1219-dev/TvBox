@@ -17,8 +17,8 @@
 3. **内置 / ASS 字幕修复与无崩溃热切换**
    - 修复 `tv.danmaku.ijk.media.player.IjkMediaPlayer` 中误杀包含 `{\fad` 淡入淡出标签的 ASS 字幕轨以及位图字幕类型强转异常的问题。
    - 修复 `PlayFragment` 切换内置字幕时未恢复 `SimpleSubtitleView` 可见性、以及 `pause + seekTo` 强拆本地代理连接引发崩溃的问题，改为直接热切换字幕轨。
-4. **解决 macOS 下的 `SIGPIPE` 进程闪退**（`macos/launcher.sh`）
-   - 启动器在 `exec` 拉起 `droidsim` 前设置 `trap '' PIPE`（POSIX `SIG_IGN` 会跨 `execve` 继承至子进程），避免切集、拖动进度条或本地 HTTP 代理断流触发信号 13 导致进程退出。
+4. **解决 macOS 下的 `SIGPIPE` 进程闪退**（`SigpipeGuard.java` + `libsigpipe_guard.so`）
+   - 在 ART 虚拟机初始化完成后通过极简原生 JNI 库调用 `signal(SIGPIPE, SIG_IGN)`（覆盖 `libart.dylib` 的默认信号处理器），彻底避免切集、拖动进度条或本地 HTTP 代理断流触发信号 13 导致进程退出。
 5. **拦截不兼容原生库崩溃**
    - 在 `App.java` / `JarLoader.java` 中规避部分第三方弹幕/爬虫 `.so` 库在 `droidsim` 下的兼容性崩溃。
 6. **开箱即用的 macOS `.app` 封装**
