@@ -139,16 +139,18 @@ fi
 # Launch TVBox APK directly via Google droidsim
 PROFILE="${OXTV_PROFILE:-tv}"
 SCALE="${OXTV_SCALE:-auto}"
+AUDIO_MODE="${OXTV_AUDIO:-host}"
 
 # Ignore SIGPIPE so child processes inherit SIG_IGN across execve (prevents broken-pipe crashes
 # when switching tracks/subtitles or seeking against local HTTP proxy streams on macOS).
 trap '' PIPE
 
-log "Launching OXTV (instance=$INSTANCE_NAME, profile=$PROFILE, android=$ANDROID_BIN)"
+log "Launching OXTV (instance=$INSTANCE_NAME, profile=$PROFILE, audio=$AUDIO_MODE, android=$ANDROID_BIN)"
 exec env ANDROID_CLI_APKSIM=1 "$ANDROID_BIN" apksim -- \
   "$APK_PATH" \
   --profile "$PROFILE" \
   --scale "$SCALE" \
+  --audio "$AUDIO_MODE" \
   --instance "$INSTANCE_NAME" \
   --anr-timeout 0 \
   >> "$LOG_FILE" 2>&1
