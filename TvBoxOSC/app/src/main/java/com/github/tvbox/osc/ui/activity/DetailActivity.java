@@ -1925,6 +1925,17 @@ public class DetailActivity extends BaseActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event != null && event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0
+                && event.getKeyCode() == KeyEvent.KEYCODE_F
+                && !(getCurrentFocus() instanceof android.widget.EditText)) {
+            if (fullWindows) {
+                exitFullPreview();
+                return true;
+            } else if (showPreview && playFragment != null) {
+                enterFullPreview();
+                return true;
+            }
+        }
         if (event != null && !fullWindows && event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0 && event.getKeyCode() == KeyEvent.KEYCODE_MENU) {
             startDetailFallbackFromMenu();
             return true;

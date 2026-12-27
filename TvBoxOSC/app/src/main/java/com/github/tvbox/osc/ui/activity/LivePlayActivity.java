@@ -1226,6 +1226,22 @@ public class LivePlayActivity extends BaseActivity {
     private Runnable mLongPressRunnable;
     private static final long LONG_PRESS_DELAY = 800;
     @Override
+    protected String getDesktopRightActionLabel() {
+        return "设置";
+    }
+
+    @Override
+    protected void onDesktopRightActionClick() {
+        showSettingGroup();
+    }
+
+    @Override
+    protected boolean onDesktopSecondaryClick() {
+        showSettingGroup();
+        return true;
+    }
+
+    @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         int keyCode = event.getKeyCode();
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
@@ -1247,8 +1263,10 @@ public class LivePlayActivity extends BaseActivity {
                     return true;
                 }
             }
-            if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_INFO || keyCode == KeyEvent.KEYCODE_HELP) {
+            if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_INFO || keyCode == KeyEvent.KEYCODE_HELP
+                    || (keyCode == KeyEvent.KEYCODE_M && event.getRepeatCount() == 0)) {
                 showSettingGroup();
+                return true;
             } else if (!isListOrSettingLayoutVisible()) {
                 switch (keyCode) {
                     case KeyEvent.KEYCODE_DPAD_UP:

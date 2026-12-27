@@ -1596,11 +1596,19 @@ public class VodController extends BaseController {
                     tvSlideStart(keyCode == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
                     return true;
                 }
-            } else if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
+            } else if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || keyCode == KeyEvent.KEYCODE_SPACE) {
                 if (isInPlayback) {
                     if (event.getRepeatCount() == 0) togglePlay();
                     return true;
                 }
+            } else if (keyCode == KeyEvent.KEYCODE_M && event.getRepeatCount() == 0) {
+                if (isBottomVisible()) {
+                    hideBottom();
+                } else {
+                    showBottom();
+                    myHandle.postDelayed(myRunnable, myHandleSeconds);
+                }
+                return true;
             } else if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
                 if (!isBottomVisible()) {
                     showBottom();
