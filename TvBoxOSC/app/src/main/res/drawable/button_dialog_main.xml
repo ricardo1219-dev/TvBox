@@ -2,16 +2,23 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <corners android:radius="@dimen/vs_5" />
-            <!--  选中按钮颜色   -->
-            <!--<solid android:color="@color/color_353744" />-->
-            <solid android:color="@color/color_1890FF" />
+            <corners android:radius="@dimen/vs_8" />
+            <solid android:color="#E60A84FF" />
+            <stroke android:width="@dimen/vs_1" android:color="#B3FFFFFF" />
         </shape>
     </item>
-    <item android:state_focused="false">
+    <item android:state_hovered="true">
         <shape>
-            <corners android:radius="@dimen/vs_5" />
-            <solid android:color="@color/color_CC353744" />
+            <corners android:radius="@dimen/vs_8" />
+            <solid android:color="#CC2C354A" />
+            <stroke android:width="@dimen/vs_1" android:color="#55FFFFFF" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/vs_8" />
+            <solid android:color="#B31E2433" />
+            <stroke android:width="@dimen/vs_1" android:color="#22FFFFFF" />
         </shape>
     </item>
 </selector>

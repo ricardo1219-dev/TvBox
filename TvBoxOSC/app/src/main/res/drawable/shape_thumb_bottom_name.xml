@@ -3,5 +3,10 @@
     <corners
         android:bottomLeftRadius="@dimen/vs_10"
         android:bottomRightRadius="@dimen/vs_10" />
-    <solid android:color="@color/color_99000000" />
+    <gradient
+        android:angle="270"
+        android:startColor="#000A0D14"
+        android:centerColor="#B30A0D14"
+        android:endColor="#EB0A0D14"
+        android:type="linear" />
 </shape>

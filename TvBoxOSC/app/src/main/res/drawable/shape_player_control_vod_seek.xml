@@ -3,9 +3,9 @@
     <!-- 背景轨道 -->
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
-            <solid android:color="#4DFFFFFF" />
-            <corners android:radius="2dp"/>
-            <size android:height="3dp"/>
+            <solid android:color="#3DFFFFFF" />
+            <corners android:radius="3dp" />
+            <size android:height="4dp" />
         </shape>
     </item>
     <!-- 缓冲进度 -->
@@ -13,8 +13,8 @@
         <clip>
             <shape android:shape="rectangle">
                 <solid android:color="#66FFFFFF" />
-                <corners android:radius="2dp"/>
-                <size android:height="3dp"/>
+                <corners android:radius="3dp" />
+                <size android:height="4dp" />
             </shape>
         </clip>
     </item>
@@ -22,9 +22,9 @@
     <item android:id="@android:id/progress">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="#FF4081" />
-                <corners android:radius="2dp"/>
-                <size android:height="3dp"/>
+                <solid android:color="#0A84FF" />
+                <corners android:radius="3dp" />
+                <size android:height="4dp" />
             </shape>
         </clip>
     </item>

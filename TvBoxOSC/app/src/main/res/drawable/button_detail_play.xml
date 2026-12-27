@@ -3,14 +3,21 @@
     <item android:state_focused="true">
         <shape>
             <corners android:radius="@dimen/vs_20" />
-            <solid android:color="@color/color_FF5F00" />
-            <stroke android:width="2mm" android:color="@android:color/white" />
+            <solid android:color="#2E9BFF" />
+            <stroke android:width="2mm" android:color="#F2FFFFFF" />
         </shape>
     </item>
-    <item android:state_focused="false">
+    <item android:state_hovered="true">
         <shape>
             <corners android:radius="@dimen/vs_20" />
-            <solid android:color="@color/color_FF5F00" />
+            <solid android:color="#2E9BFF" />
+            <stroke android:width="1mm" android:color="#80FFFFFF" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/vs_20" />
+            <solid android:color="#0A84FF" />
         </shape>
     </item>
 </selector>

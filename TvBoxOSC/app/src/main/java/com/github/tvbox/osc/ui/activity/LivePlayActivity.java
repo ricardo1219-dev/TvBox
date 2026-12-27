@@ -1226,16 +1226,6 @@ public class LivePlayActivity extends BaseActivity {
     private Runnable mLongPressRunnable;
     private static final long LONG_PRESS_DELAY = 800;
     @Override
-    protected String getDesktopRightActionLabel() {
-        return "设置";
-    }
-
-    @Override
-    protected void onDesktopRightActionClick() {
-        showSettingGroup();
-    }
-
-    @Override
     protected boolean onDesktopSecondaryClick() {
         showSettingGroup();
         return true;

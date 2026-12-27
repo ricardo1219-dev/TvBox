@@ -3,14 +3,22 @@
     <item android:state_focused="true">
         <shape>
             <corners android:radius="10mm" />
-            <stroke android:width="2mm" android:color="@color/color_FFFFFF" />
-            <solid android:color="@color/color_6C3D3D3D" />
+            <stroke android:width="1.5mm" android:color="#F2FFFFFF" />
+            <solid android:color="#E60A84FF" />
         </shape>
     </item>
-    <item android:state_focused="false">
+    <item android:state_hovered="true">
         <shape>
             <corners android:radius="10mm" />
-            <solid android:color="@color/color_6C3D3D3D" />
+            <stroke android:width="1mm" android:color="#80FFFFFF" />
+            <solid android:color="#CC262E42" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="10mm" />
+            <stroke android:width="1mm" android:color="#1EFFFFFF" />
+            <solid android:color="#991A202E" />
         </shape>
     </item>
 </selector>

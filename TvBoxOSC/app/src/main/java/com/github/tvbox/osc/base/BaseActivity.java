@@ -5,20 +5,13 @@ import android.content.Intent;
 import android.content.res.AssetManager;
 import android.content.res.Resources;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Looper;
 import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -85,22 +78,10 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
         CutoutUtil.adaptCutoutAboveAndroidP(mContext, true);//设置刘海
         AppManager.getInstance().addActivity(this);
         init();
-        installDesktopNavOverlay();
-    }
-
-    protected boolean showDesktopBackButton() {
-        return !(this instanceof com.github.tvbox.osc.ui.activity.HomeActivity);
-    }
-
-    protected String getDesktopRightActionLabel() {
-        return null;
-    }
-
-    protected void onDesktopRightActionClick() {
     }
 
     protected boolean onDesktopSecondaryClick() {
-        if (showDesktopBackButton()) {
+        if (!(this instanceof com.github.tvbox.osc.ui.activity.HomeActivity)) {
             onBackPressed();
             return true;
         }
@@ -117,78 +98,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
             }
         }
         return super.dispatchGenericMotionEvent(ev);
-    }
-
-    private void installDesktopNavOverlay() {
-        boolean hasBack = showDesktopBackButton();
-        String rightLabel = getDesktopRightActionLabel();
-        if (!hasBack && (rightLabel == null || rightLabel.isEmpty())) {
-            return;
-        }
-        View root = findViewById(android.R.id.content);
-        if (!(root instanceof FrameLayout)) {
-            return;
-        }
-        FrameLayout content = (FrameLayout) root;
-        int marginH = dp2px(16);
-        int marginV = dp2px(14);
-        if (hasBack) {
-            TextView backBtn = createDesktopPill("← 返回");
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP | Gravity.START);
-            lp.setMargins(marginH, marginV, 0, 0);
-            backBtn.setOnClickListener(v -> onBackPressed());
-            content.addView(backBtn, lp);
-        }
-        if (rightLabel != null && !rightLabel.isEmpty()) {
-            TextView rightBtn = createDesktopPill(rightLabel);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP | Gravity.END);
-            lp.setMargins(0, marginV, marginH, 0);
-            rightBtn.setOnClickListener(v -> onDesktopRightActionClick());
-            content.addView(rightBtn, lp);
-        }
-    }
-
-    private TextView createDesktopPill(String label) {
-        TextView btn = new TextView(this);
-        btn.setText(label);
-        btn.setTextColor(Color.WHITE);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        btn.setFocusable(false);
-        btn.setFocusableInTouchMode(false);
-        btn.setClickable(true);
-        btn.setAlpha(0.45f);
-        int padH = dp2px(12);
-        int padV = dp2px(6);
-        btn.setPadding(padH, padV, padH, padV);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xB81C1C1E);
-        bg.setCornerRadius(dp2px(16));
-        bg.setStroke(dp2px(1), 0x44FFFFFF);
-        btn.setBackground(bg);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            btn.setElevation(dp2px(8));
-        }
-        btn.setOnHoverListener((v, event) -> {
-            int action = event.getActionMasked();
-            if (action == MotionEvent.ACTION_HOVER_ENTER) {
-                v.animate().alpha(0.95f).setDuration(120).start();
-            } else if (action == MotionEvent.ACTION_HOVER_EXIT) {
-                v.animate().alpha(0.45f).setDuration(180).start();
-            }
-            return false;
-        });
-        return btn;
-    }
-
-    private int dp2px(int dp) {
-        return Math.round(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics()));
     }
 
     @Override
@@ -425,6 +334,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
         if (globalWp != null)
             getWindow().setBackgroundDrawable(globalWp);
         else
-            getWindow().setBackgroundDrawableResource(R.drawable.app_bg);
+            getWindow().setBackgroundDrawableResource(R.drawable.bg_macos_canvas);
     }
 }
