@@ -121,7 +121,7 @@ public class ImgUtil {
                 .format(DecodeFormat.PREFER_ARGB_8888)
                 .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .dontAnimate()
-                .transform(new FitCenter(), new RoundedCorners(roundingRadius));
+                .transform(new CenterCrop(), new RoundedCorners(roundingRadius));
         if (newWidth > 0 && newHeight > 0) {
             options = options.override(newWidth, newHeight);
         }

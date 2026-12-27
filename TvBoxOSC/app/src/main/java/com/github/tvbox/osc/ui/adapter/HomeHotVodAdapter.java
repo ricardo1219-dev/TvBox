@@ -69,7 +69,7 @@ public class HomeHotVodAdapter extends BaseQuickAdapter<Movie.Video, BaseViewHol
             if (ImgUtil.isBase64Image(pic)) {
                 ivThumb.setImageBitmap(ImgUtil.decodeBase64ToBitmap(pic));
             } else {
-                ImgUtil.load(pic, ivThumb, AutoSizeUtils.mm2px(mContext, 10), AutoSizeUtils.mm2px(mContext, newWidth), AutoSizeUtils.mm2px(mContext, newHeight), item.name);
+                ImgUtil.load(pic, ivThumb, AutoSizeUtils.mm2px(ivThumb.getContext(), 12), AutoSizeUtils.mm2px(ivThumb.getContext(), newWidth), AutoSizeUtils.mm2px(ivThumb.getContext(), newHeight), item.name);
             }
         } else {
             ivThumb.setImageDrawable(ImgUtil.createTextDrawable(item.name));
@@ -78,13 +78,15 @@ public class HomeHotVodAdapter extends BaseQuickAdapter<Movie.Video, BaseViewHol
     }
 
     private void applyStyleToImage(final ImageView ivThumb) {
-        if (style != null) {
-            ViewGroup container = (ViewGroup) ivThumb.getParent();
-            int width = defaultWidth;
-            int height = (int) (width / style.ratio);
-            ViewGroup.LayoutParams containerParams = container.getLayoutParams();
-            containerParams.height = AutoSizeUtils.mm2px(mContext, height);
-            containerParams.width = AutoSizeUtils.mm2px(mContext, width);
+        ViewGroup container = (ViewGroup) ivThumb.getParent();
+        int width = style != null ? defaultWidth : 214;
+        int height = style != null ? (int) (width / style.ratio) : 280;
+        ViewGroup.LayoutParams containerParams = container.getLayoutParams();
+        int targetW = AutoSizeUtils.mm2px(ivThumb.getContext(), width);
+        int targetH = AutoSizeUtils.mm2px(ivThumb.getContext(), height);
+        if (containerParams.width != targetW || containerParams.height != targetH) {
+            containerParams.width = targetW;
+            containerParams.height = targetH;
             container.setLayoutParams(containerParams);
         }
     }
