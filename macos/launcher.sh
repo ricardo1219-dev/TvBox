@@ -140,17 +140,27 @@ fi
 PROFILE="${TVBOX_PROFILE:-tv}"
 SCALE="${TVBOX_SCALE:-auto}"
 AUDIO_MODE="${TVBOX_AUDIO:-host}"
+PREVENT_SLEEP="${TVBOX_PREVENT_SLEEP:-1}"
 
 # Ignore SIGPIPE so child processes inherit SIG_IGN across execve (prevents broken-pipe crashes
 # when switching tracks/subtitles or seeking against local HTTP proxy streams on macOS).
 trap '' PIPE
 
-log "Launching TvBox (instance=$INSTANCE_NAME, profile=$PROFILE, audio=$AUDIO_MODE, android=$ANDROID_BIN)"
-exec env ANDROID_CLI_APKSIM=1 "$ANDROID_BIN" apksim -- \
-  "$APK_PATH" \
-  --profile "$PROFILE" \
-  --scale "$SCALE" \
-  --audio "$AUDIO_MODE" \
-  --instance "$INSTANCE_NAME" \
-  --anr-timeout 0 \
-  >> "$LOG_FILE" 2>&1
+CMD=(
+  /usr/bin/env ANDROID_CLI_APKSIM=1 "$ANDROID_BIN" apksim --
+  "$APK_PATH"
+  --profile "$PROFILE"
+  --scale "$SCALE"
+  --audio "$AUDIO_MODE"
+  --instance "$INSTANCE_NAME"
+  --anr-timeout 0
+)
+
+# Prevent macOS display & idle system sleep while TvBox is running (automatically released on exit)
+if [[ "$PREVENT_SLEEP" == "1" && -x /usr/bin/caffeinate ]]; then
+  log "Launching TvBox with caffeinate -d -i (instance=$INSTANCE_NAME, profile=$PROFILE, audio=$AUDIO_MODE, android=$ANDROID_BIN)"
+  exec /usr/bin/caffeinate -d -i -- "${CMD[@]}" >> "$LOG_FILE" 2>&1
+else
+  log "Launching TvBox (instance=$INSTANCE_NAME, profile=$PROFILE, audio=$AUDIO_MODE, android=$ANDROID_BIN)"
+  exec "${CMD[@]}" >> "$LOG_FILE" 2>&1
+fi

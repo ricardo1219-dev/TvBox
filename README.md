@@ -23,6 +23,7 @@
    - 在 `App.java` / `JarLoader.java` 中规避部分第三方弹幕/爬虫 `.so` 库在 `droidsim` 下的兼容性崩溃。
 6. **开箱即用的 macOS `.app` 封装**
    - 标准 `TvBox.app` 应用包，支持 Spotlight / 启动台 / Dock 启动、单实例防重开、自动提取应用图标、日志落盘至 `~/Library/Logs/TvBox.log`。
+   - **防熄屏与防休眠**：启动器通过 macOS 内置 `caffeinate -d -i` 在应用运行期间自动阻止显示器熄屏和系统休眠，关闭窗口后自动释放。
    - **首次运行自动引导**：轻量分发版首次双击若未检测到本机 `android` CLI / `droidsim` 运行时，会自动弹窗并打开终端完成一次性官方运行时安装。
    - **本地离线便携打包**：支持 `--bundle-runtime` 参数将本机运行时打入 `.app`，方便个人离线备份或换机使用。
 
@@ -131,6 +132,7 @@ JAVA_HOME=/path/to/jdk-11 ANDROID_HOME=$HOME/Library/Android/sdk \
 | `TVBOX_PROFILE` | `tv` | `droidsim` 设备配置（可选 `tv` / `tablet` / `phone`） |
 | `TVBOX_SCALE` | `auto` | 窗口缩放比例（如 `auto`、`0.75`、`dp`） |
 | `TVBOX_AUDIO` | `host` | 音频后端模式（`host` / `auto` / `null`） |
+| `TVBOX_PREVENT_SLEEP` | `1` | 运行期间阻止 macOS 熄屏与休眠（设为 `0` 关闭） |
 | `TVBOX_INSTANCE` | `tvbox`（若检测到旧 `apksim-com.github.tvbox.osc.jun` 则自动沿用） | 数据沙盒目录名（位于 `~/.apksim/run/<instance>`） |
 
 - **运行日志**：`~/Library/Logs/TvBox.log`
