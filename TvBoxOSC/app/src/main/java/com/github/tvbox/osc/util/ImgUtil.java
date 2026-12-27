@@ -44,8 +44,8 @@ import me.jessyan.autosize.utils.AutoSizeUtils;
 
 public class ImgUtil {
     private static final Map<String, Drawable> drawableCache = new HashMap<>();
-    public static int defaultWidth = 244;
-    public static int defaultHeight = 320;
+    public static int defaultWidth = 176;
+    public static int defaultHeight = 234;
 
     public static class Style {
         public float ratio;
@@ -77,9 +77,9 @@ public class ImgUtil {
         int spanCount = defaultCount;
         if ("rect".equals(style.type)) {
             if (style.ratio >= 1.7) {
-                spanCount = 3;
-            } else if (style.ratio >= 1.3) {
                 spanCount = 4;
+            } else if (style.ratio >= 1.3) {
+                spanCount = 5;
             }
         } else if ("list".equals(style.type)) {
             spanCount = 1;
@@ -88,9 +88,9 @@ public class ImgUtil {
     }
 
     public static int getStyleDefaultWidth(Style style) {
-        int styleDefaultWidth = 280;
-        if (style.ratio < 1) styleDefaultWidth = 214;
-        if (style.ratio > 1.7) styleDefaultWidth = 380;
+        int styleDefaultWidth = 220;
+        if (style.ratio < 1) styleDefaultWidth = 176;
+        if (style.ratio > 1.7) styleDefaultWidth = 300;
         return styleDefaultWidth;
     }
 

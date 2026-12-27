@@ -162,7 +162,7 @@ public class FastSearchActivity extends BaseActivity {
         });
 
         mGridView.setHasFixedSize(true);
-        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, 4));
+        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, 5));
 
         searchAdapter = new FastSearchAdapter();
         mGridView.setAdapter(searchAdapter);
