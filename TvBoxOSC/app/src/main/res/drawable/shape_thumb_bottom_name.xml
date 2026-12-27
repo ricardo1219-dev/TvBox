@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <corners
-        android:bottomLeftRadius="@dimen/vs_10"
-        android:bottomRightRadius="@dimen/vs_10" />
+        android:bottomLeftRadius="14mm"
+        android:bottomRightRadius="14mm" />
     <gradient
         android:angle="270"
-        android:startColor="#000A0D14"
-        android:centerColor="#B30A0D14"
-        android:endColor="#EB0A0D14"
+        android:startColor="#000E1117"
+        android:centerColor="#BA0E1117"
+        android:endColor="#F00E1117"
         android:type="linear" />
 </shape>

@@ -2,29 +2,29 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <corners android:radius="@dimen/vs_20" />
-            <solid android:color="#E60A84FF" />
-            <stroke android:width="@dimen/vs_1" android:color="#F2FFFFFF" />
+            <corners android:radius="@dimen/vs_24" />
+            <solid android:color="@color/m3_primary_container" />
+            <stroke android:width="@dimen/vs_2" android:color="@color/m3_primary" />
         </shape>
     </item>
     <item android:state_hovered="true">
         <shape>
-            <corners android:radius="@dimen/vs_20" />
-            <solid android:color="#CC2C354A" />
-            <stroke android:width="@dimen/vs_1" android:color="#80FFFFFF" />
+            <corners android:radius="@dimen/vs_24" />
+            <solid android:color="@color/m3_surface_container_highest" />
+            <stroke android:width="@dimen/vs_1" android:color="@color/m3_outline" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape>
-            <corners android:radius="@dimen/vs_20" />
-            <solid android:color="#CC0A84FF" />
+            <corners android:radius="@dimen/vs_24" />
+            <solid android:color="@color/m3_primary_container" />
         </shape>
     </item>
     <item>
         <shape>
-            <corners android:radius="@dimen/vs_20" />
-            <solid android:color="#A61D2332" />
-            <stroke android:width="@dimen/vs_1" android:color="#2EFFFFFF" />
+            <corners android:radius="@dimen/vs_24" />
+            <solid android:color="@color/m3_secondary_container" />
+            <stroke android:width="@dimen/vs_1" android:color="@color/m3_outline_variant" />
         </shape>
     </item>
 </selector>

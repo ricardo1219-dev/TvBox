@@ -1,30 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- 背景轨道 -->
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
             <solid android:color="#3DFFFFFF" />
-            <corners android:radius="3dp" />
-            <size android:height="4dp" />
+            <corners android:radius="4dp" />
+            <size android:height="5dp" />
         </shape>
     </item>
-    <!-- 缓冲进度 -->
     <item android:id="@android:id/secondaryProgress">
         <clip>
             <shape android:shape="rectangle">
                 <solid android:color="#66FFFFFF" />
-                <corners android:radius="3dp" />
-                <size android:height="4dp" />
+                <corners android:radius="4dp" />
+                <size android:height="5dp" />
             </shape>
         </clip>
     </item>
-    <!-- 当前进度 -->
     <item android:id="@android:id/progress">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="#0A84FF" />
-                <corners android:radius="3dp" />
-                <size android:height="4dp" />
+                <solid android:color="@color/m3_primary" />
+                <corners android:radius="4dp" />
+                <size android:height="5dp" />
             </shape>
         </clip>
     </item>
