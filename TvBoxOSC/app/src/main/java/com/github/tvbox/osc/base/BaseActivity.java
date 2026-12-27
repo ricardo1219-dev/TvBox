@@ -78,6 +78,10 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
         CutoutUtil.adaptCutoutAboveAndroidP(mContext, true);//设置刘海
         AppManager.getInstance().addActivity(this);
         init();
+        View navBack = findViewById(R.id.btnNavBack);
+        if (navBack != null) {
+            navBack.setOnClickListener(v -> onBackPressed());
+        }
     }
 
     protected boolean onDesktopSecondaryClick() {
@@ -95,6 +99,35 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomAd
                 && ev.getActionButton() == MotionEvent.BUTTON_SECONDARY) {
             if (onDesktopSecondaryClick()) {
                 return true;
+            }
+        }
+        if (ev != null && ev.getActionMasked() == MotionEvent.ACTION_SCROLL) {
+            float vScroll = ev.getAxisValue(MotionEvent.AXIS_VSCROLL);
+            float hScroll = ev.getAxisValue(MotionEvent.AXIS_HSCROLL);
+            if (vScroll != 0f || hScroll != 0f) {
+                int pointerCount = ev.getPointerCount();
+                MotionEvent.PointerProperties[] props = new MotionEvent.PointerProperties[pointerCount];
+                MotionEvent.PointerCoords[] coords = new MotionEvent.PointerCoords[pointerCount];
+                for (int i = 0; i < pointerCount; i++) {
+                    props[i] = new MotionEvent.PointerProperties();
+                    ev.getPointerProperties(i, props[i]);
+                    coords[i] = new MotionEvent.PointerCoords();
+                    ev.getPointerCoords(i, coords[i]);
+                    coords[i].setAxisValue(MotionEvent.AXIS_VSCROLL, -coords[i].getAxisValue(MotionEvent.AXIS_VSCROLL));
+                    coords[i].setAxisValue(MotionEvent.AXIS_HSCROLL, -coords[i].getAxisValue(MotionEvent.AXIS_HSCROLL));
+                }
+                MotionEvent inverted = MotionEvent.obtain(
+                        ev.getDownTime(), ev.getEventTime(), ev.getAction(),
+                        pointerCount, props, coords,
+                        ev.getMetaState(), ev.getButtonState(),
+                        ev.getXPrecision(), ev.getYPrecision(),
+                        ev.getDeviceId(), ev.getEdgeFlags(),
+                        ev.getSource(), ev.getFlags());
+                try {
+                    return super.dispatchGenericMotionEvent(inverted);
+                } finally {
+                    inverted.recycle();
+                }
             }
         }
         return super.dispatchGenericMotionEvent(ev);

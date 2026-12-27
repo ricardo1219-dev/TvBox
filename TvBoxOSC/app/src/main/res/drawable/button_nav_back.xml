@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="@dimen/vs_20" />
+            <solid android:color="#E60A84FF" />
+            <stroke android:width="@dimen/vs_1" android:color="#F2FFFFFF" />
+        </shape>
+    </item>
+    <item android:state_hovered="true">
+        <shape>
+            <corners android:radius="@dimen/vs_20" />
+            <solid android:color="#CC2C354A" />
+            <stroke android:width="@dimen/vs_1" android:color="#80FFFFFF" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="@dimen/vs_20" />
+            <solid android:color="#CC0A84FF" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/vs_20" />
+            <solid android:color="#A61D2332" />
+            <stroke android:width="@dimen/vs_1" android:color="#2EFFFFFF" />
+        </shape>
+    </item>
+</selector>

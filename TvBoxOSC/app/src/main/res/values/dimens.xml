@@ -33,6 +33,8 @@
     <dimen name="vs_1">1mm</dimen>
     <dimen name="vs_2">2mm</dimen>
     <dimen name="vs_3">3mm</dimen>
+    <dimen name="vs_16">16mm</dimen>
+    <dimen name="vs_44">44mm</dimen>
     <dimen name="vs_4">4mm</dimen>
     <dimen name="vs_5">5mm</dimen>
     <dimen name="vs_6">6mm</dimen>

@@ -12,6 +12,31 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/vs_50"
+            android:paddingTop="@dimen/vs_14"
+            android:paddingRight="@dimen/vs_50"
+            android:paddingBottom="@dimen/vs_2">
+
+            <TextView
+                android:id="@+id/btnNavBack"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/vs_40"
+                android:background="@drawable/button_nav_back"
+                android:clickable="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:paddingLeft="@dimen/vs_18"
+                android:paddingRight="@dimen/vs_18"
+                android:text="← 返回"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/ts_20" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/topLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
